@@ -1,0 +1,7 @@
+.summary6{display:flex;align-items:center;gap:10px;border:1px solid #81ebdb35;border-radius:14px;padding:12px;color:#a2f2df;font-size:13px;background:linear-gradient(115deg,#15404666,#41387233)}
+.summary6 button{margin-left:auto}.sequence6{border-left:1px solid #b499ff55;padding-left:18px;margin-left:5px}
+.sequence6 strong{display:block;font-size:13px;color:#cfbafb;margin:16px 0 6px}
+.sequence6 button{position:relative;display:grid;gap:4px;text-align:left;width:100%;padding:12px 0;overflow-wrap:anywhere;font-size:14px;color:#faf8ff}
+.sequence6 button:before{position:absolute;content:"";top:19px;left:-22px;width:7px;height:7px;border-radius:50%;background:#a0f1e4;box-shadow:0 0 12px #68ecd6aa}
+.sequence6 button:hover b{color:#a0f1e4}.v5 .heirs5 label span{display:grid;overflow-wrap:anywhere;gap:4px}.v5 textarea[readonly]{min-height:160px;line-height:1.55;font-size:13px}
+.v5 .search6{display:grid;gap:10px}.v5 .search6 input{box-sizing:border-box}.v5 .rail5 button{white-space:nowrap}

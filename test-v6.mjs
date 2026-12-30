@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict'
+import {chromium} from 'playwright-core'
+import {allowedContext,buildContext,replay,leads} from './src/insights.js'
+import {dateKey,briefing} from './src/discovery.js'
+const now=Date.now()
+const sample={kind:'Note',time:now,tags:['picnic'],title:'Picnic',text:'I will send the itinerary to test@example.test or 9876543210',id:'a',folder:'Travel'}
+const b={...sample,id:'b',time:now-1000,secret:true}
+const src=[sample,b]
+assert.deepEqual(replay(src,dateKey(now).slice(0,4),'picnic').map(x=>x.id),['b','a'])
+assert(!allowedContext(b))
+assert(!allowedContext({...sample,text:'recovery code'}))
+const preview=buildContext(src,['a','b'])
+assert(!preview.includes('@')&&!preview.includes('987654')&&!preview.includes('[2]')&&preview.includes('[email]'))
+assert.equal(leads(src,{},now).length,0)
+assert.equal(leads(src,{enabled:true,reviewed:{b:b.time}},now).length,1)
+assert.equal(briefing([{...sample,text:'Travel renewal 2032-02-30'}],{enabled:true},new Date('2032-02-28').getTime()).length,0)
+assert.equal(briefing([{...sample,text:'Trial ends 2032-02-29T12:00:00Z'}],{enabled:true},new Date('2032-02-28').getTime())[0].time,Date.parse('2032-02-29T12:00:00Z'))
+console.log('PASS chronology, private and credential exclusions, masking, opt-in leads, valid renewal dates')
+const browser=await chromium.launch({executablePath:'C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe'})
+try{
+ const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'})
+ const errors=[]
+ page.on('pageerror',e=>{console.error(e.message.slice(0,100));errors.push(e.message.slice(0,80))})
+ page.setDefaultTimeout(35000)
+ await page.goto('http://127.0.0.1:4182')
+ const click=name=>page.getByRole('button',{name,exact:true}).first().click()
+ const tool=name=>page.locator('.tools5 button').filter({hasText:name}).first().click()
+ const all=()=>click('All tools')
+ await click('Explore')
+ await tool('Timeline');await click('Year')
+ const period=await page.getByLabel('Timeline year').inputValue()
+ await click('Replay this year')
+ console.log('Replay controls',await page.locator('.v5 input,.v5 select').evaluateAll(els=>els.map(x=>x.getAttribute('aria-label'))))
+ assert.equal(await page.getByLabel('Replay year').inputValue(),period)
+ await page.locator('.sequence6 button').first().waitFor()
+ await page.getByLabel('Replay topic').fill('zxqneverfound')
+ await page.getByText(/No memories for this period/).waitFor()
+ await all();await tool('Personal AI Context')
+ assert.equal(await page.getByLabel('Context preview').count(),0)
+ await page.locator('.heirs5 input').first().check()
+ assert((await page.getByLabel('Context preview').inputValue()).includes('[1]'))
+ await click('Clear');assert.equal(await page.getByLabel('Context preview').count(),0)
+ await all();await tool('Visual search')
+ await page.getByLabel('Describe a photo').fill('Kyoto')
+ await click('Find photos')
+ await page.locator('.result5').first().waitFor()
+ await all();await tool('Upcoming')
+ await click('Allow in-app briefings')
+ await page.getByLabel('Briefing horizon').selectOption('7')
+ assert.equal(await page.getByLabel('Briefing horizon').inputValue(),'7')
+ await click('Turn off briefings')
+ assert.equal(await page.getByLabel('Briefing horizon').count(),0)
+ assert.deepEqual(errors,[])
+ console.log('PASS Brave mobile layout, timeline to replay, context select/clear, no-reference photo search and opt-in controls')
+}finally{await browser.close()}

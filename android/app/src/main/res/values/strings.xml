@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Digital Brain</string>
+    <string name="title_activity_main">Digital Brain</string>
+    <string name="package_name">com.digitalbrain.app</string>
+    <string name="custom_url_scheme">com.digitalbrain.app</string>
+</resources>

@@ -1,0 +1,14 @@
+{
+  "appId": "com.digitalbrain.app",
+  "appName": "Digital Brain",
+  "loggingBehavior": "none",
+  "webDir": "dist",
+  "backgroundColor": "#080911",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "ios": {
+    "contentInset": "never"
+  }
+}

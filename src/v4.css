@@ -1,0 +1,18 @@
+.refine,.smartAlbums button,.captureBox{border:1px solid #b8a8ff33;border-radius:18px;background:linear-gradient(120deg,#191d32,#21182f);padding:14px}
+.refine{margin:12px 0;display:grid;gap:10px}
+.refine .hint,.refineActions,.smartAlbums,.smartAlbums button,.refine button,.captureBox{display:flex;align-items:center;gap:7px}
+.refine .hint,.refine .hint button{font-size:12px;color:#c2b4ff;justify-content:space-between}
+.refine .guess{display:block;text-align:left;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:15px;max-width:100%;font-weight:600}
+.refineActions{flex-wrap:wrap}.refineActions button{background:#c0b5fc18;padding:9px;border-radius:12px;font-size:12px}
+.refineActions button:first-child,.smartAlbums button[aria-pressed=true]{background:#ae96ff;color:#130d25}
+.smartAlbums{overflow-x:auto;margin:12px 0;padding-bottom:5px}
+.smartAlbums button{padding:11px 13px;flex-shrink:0;font-size:13px;border-radius:14px}
+.smartAlbums small{color:inherit;opacity:.75}
+.mic.listen,.voiceNote.listening{box-shadow:0 0 0 calc(3px + var(--mic-level,0)*11px) #9d7fff55;transition:box-shadow .12s}
+.captureBox{font-size:13px;text-align:left;gap:12px;margin-bottom:10px}
+.captureBox svg{color:#82e7dc;flex-shrink:0}
+.captureBox small{display:block;line-height:1.5;margin-top:4px}
+.voiceLive{color:#d4c6ff;display:block;text-align:center;margin:7px auto;font-size:13px}
+.login .googleSign+small{line-height:1.45}
+.refine{grid-template-columns:minmax(0,1fr)}.refine button:disabled{opacity:.55}
+

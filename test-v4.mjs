@@ -1,0 +1,102 @@
+import {chromium} from 'playwright-core'
+import {zipSync,strToU8} from 'fflate'
+import {historyFiles} from './src/history.js'
+import {narrow,search} from './src/model.js'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+const checks='./checks/'
+const ok=x=>console.log('PASS '+x)
+const picture=new Uint8Array([1,2,3])
+const zip=zipSync({'_chat.txt':strToU8('[1/2/2025, 11:03 AM] Ava: IMG-100.jpg (file attached)\n[1/2/2025, 11:05 AM] Ava: Happy birthday'),'IMG-100.jpg':picture,'unrelated.png':picture})
+const files=await historyFiles(new File([zip],'history.zip'),'WhatsApp')
+assert(files.some(x=>x.name==='img-100.jpg'&&x.forcePrivate))
+assert(!files.some(x=>x.name==='unrelated.png'))
+ok('Attached chat images included for private review and unreferenced pictures ignored')
+const list=['School photograph','Picnic in London','School notes'].map((title,id)=>({title,text:id===2?'this document':'a reminder',tags:[],kind:id===2?'Document':'Photo',folder:id===1?'Picnic':'School',id}))
+assert.equal(search(list,'shcool')[0].id,0)
+assert.equal(search(list,'this')[0].id,2)
+assert.equal(narrow(list,{like:list[0],skip:[0]})[0].id,2)
+ok('Partial clues, spelling transposition, skip and rerank')
+const b=await chromium.launch({executablePath:'C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe',args:['--enable-unsafe-swiftshader']})
+try{
+ const p=await b.newPage({viewport:{width:390,height:844}})
+ p.setDefaultTimeout(120000)
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message.slice(0,160)))
+ p.on('console',e=>{if(e.type()==='error')console.log(e.text().slice(0,170))})
+ await p.goto('http://127.0.0.1:4182')
+ const canvas=p.locator('canvas.livingBrain').first()
+ await canvas.waitFor()
+ const frames=await p.evaluate(async()=>{
+ const el=document.querySelector('.livingBrain')
+ const started=performance.now()
+ let count=0
+ while(performance.now()-started<4000){await new Promise(requestAnimationFrame);count++}
+ return [el.dataset.renderer,el.dataset.fps,Math.round(count*1000/(performance.now()-started))]
+ })
+ console.log('Renderer, measured draws and refresh',frames)
+ await p.screenshot({path:checks+'brain-v4.png'})
+ const btn=name=>p.getByRole('button',{name,exact:true}).first().click()
+ await p.getByLabel('Search memories').fill('kyot')
+ await p.locator('.refine:visible').first().waitFor()
+ await p.locator('.refine:visible').first().getByText('Skip').click()
+ await p.locator('.refine:visible').first().getByText('Reset').click()
+ await p.screenshot({path:checks+'search-v4.png'})
+ await btn('Clear search')
+ ok('Interactive search controls in Brave')
+ await btn('Add memory')
+ const pass='sample fixture only'
+ await p.locator('.password input').first().fill(pass)
+ await p.locator('form>label>input[type=password]').first().fill(pass)
+ await btn('Continue')
+ await p.locator('input[type=checkbox]').first().click()
+ await btn('Open my brain')
+ await btn('Close')
+ await p.waitForFunction(()=>document.body.dataset.receive==='yes')
+ const raw=await p.evaluate(()=>{
+ const c=document.createElement('canvas');c.width=520;c.height=310
+ const g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,520,310)
+ g.fillStyle='black';g.font='bold 38px Arial';g.fillText('Orchid workshop',30,80)
+ g.fillText('October 25',30,150)
+ return c.toDataURL('image/jpeg')
+ })
+ await p.evaluate(image=>window.postMessage({type:'brain-v4-capture',text:'Bring flowers to the workshop',site:'ChatGPT',image},location.origin),raw)
+ await p.getByText('Review import').first().waitFor({timeout:220000})
+ await p.screenshot({path:checks+'capture-v4.png'})
+ const dialog=await p.locator('dialog').innerText()
+ assert(dialog.includes('ChatGPT conversation')&&dialog.includes('Chat image'))
+ assert(!dialog.includes('Visual grouping unavailable'))
+ ok('Single-tab chat plus screenshot reached private import review')
+ await btn('Close')
+ await btn('Add memory')
+ const buf=Buffer.from(raw.split(',')[1],'base64')
+ await p.locator('input[hidden]').setInputFiles(['Picnic 1.jpg','Picnic 2.jpg','School 1.jpg','School 2.jpg'].map(name=>({name,mimeType:'image/jpeg',buffer:buf})))
+ await p.getByText('Review import').first().waitFor({timeout:160000})
+ await btn('Save 4 memories')
+ await btn('Library')
+ await p.locator('.smartAlbums').waitFor()
+ assert.equal(await p.locator('.smartAlbums button').count(),2)
+ await p.locator('.smartAlbums button').filter({hasText:'Picnic'}).click()
+ await p.screenshot({path:checks+'albums-v4.png'})
+ assert.equal(await p.locator('.page .memory').count(),2)
+ ok('Four labeled image fixtures automatically grouped into two albums and filtered')
+ if(fs.existsSync(checks+'unknown.jpg')){
+  await btn('Add memory')
+  await p.locator('input[hidden]').setInputFiles({name:'IMG-5002.jpg',mimeType:'image/jpeg',buffer:fs.readFileSync(checks+'unknown.jpg')})
+  await p.getByText('Review import').first().waitFor({timeout:150000})
+  const label=await p.locator('.importRow small').first().textContent()
+  console.log('Unlabeled visual test',label)
+  assert(label.includes('Pets'))
+  ok('CLIP classified a real dog photo without any filename or text clue')
+  await btn('Save 1 memory')
+  await btn('Map')
+  await btn('Explore')
+  await p.locator('.tools5 button').filter({hasText:'Visual search'}).click()
+  await p.locator('.file5').setInputFiles({name:'query.jpg',mimeType:'image/jpeg',buffer:fs.readFileSync(checks+'unknown.jpg')})
+  await p.locator('.result5').first().waitFor()
+  assert((await p.locator('.result5').first().textContent()).includes('IMG-5002'))
+  await p.screenshot({path:checks+'visual.png'})
+  ok('Image query ranks visually matching stored photo before other pictures')
+ }
+ assert.deepEqual(errors,[])
+}finally{await b.close()}

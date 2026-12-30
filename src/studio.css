@@ -1,0 +1,35 @@
+.act5,.rail5{display:flex;align-items:center;gap:7px;overflow:auto;scrollbar-width:none}
+.act5{padding:10px 0 0;justify-content:center}
+.act5 button,.rail5 button,.v5 .link{font:inherit;display:flex;gap:6px;align-items:center;flex-shrink:0}
+.act5 button,.rail5 button{border:1px solid #c0bdff20;color:#d3cee9;background:#181827;border-radius:24px;font-size:12px;font-weight:550;padding:8px 11px}
+.act5 button:first-child,.rail5 button[aria-pressed=true]{color:#d8c7ff;background:#30264a;border-color:#a482fd66}
+.act5 button:last-child:nth-child(4){background:#553135;color:#ffd0c7}
+.v5,.v5 label,.v5 .result5 span,.tools5 button,.v5 .brief5{display:flex;flex-direction:column;gap:11px;min-width:0}
+.v5{padding:2px 0 8px;gap:14px;overflow-wrap:anywhere}
+.v5 input:not([type=checkbox]),.v5 textarea,.v5 select,.vaultChooser select{width:100%;min-width:0;padding:13px;color:#f3f1ff;border:1px solid #c2aaff38;border-radius:14px;background:#10111e;font:inherit;font-size:14px;color-scheme:dark}
+.vaultChooser{width:100%}.vaultChooser select{min-height:41px}
+.v5 p,.v5 small{color:#b9b8d1;font-size:13px;line-height:1.55;margin:0;text-align:left}
+.v5 .link{color:#c7adff;font-size:13px;align-self:flex-start}
+.tools5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tools5 button{align-items:flex-start;text-align:left;justify-content:flex-start;padding:16px 12px;min-height:138px;border-radius:19px;border:1px solid #ffffff17;background:radial-gradient(at 0 0,color-mix(in srgb,var(--glow) 17%,transparent),transparent 68%),#191929}
+.tools5 b{font-size:14px;line-height:1.22;color:#f4f2ff}
+.tools5 svg{color:var(--glow);margin-bottom:4px}
+.tools5 small{font-size:12px;line-height:1.4}
+.v5 .result5,.v5 .v5title,.utterance5,.chat5,.v5 .pick5,.v5 .check5,.v5 .heirs5 label{display:flex;align-items:center;flex-direction:row;gap:10px}
+.v5 .result5{width:100%;justify-content:space-between;text-align:left;color:#f2efff;border-bottom:1px solid #fff1;padding:8px 0 14px;font-size:14px}
+.v5 .result5 span{gap:5px}.result5 svg,.v5title svg{color:#a1efd8;flex-shrink:0}
+.result5 b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v5 .pick5,.brief5,.code5,.utterance5,.orb5,.cloud5{padding:14px;border-radius:16px;border:1px solid #ffffff21;background:#202138}
+.v5 .pick5{position:relative;cursor:pointer;border-style:dashed;color:#d5beff;min-height:76px;justify-content:center}
+.v5 .file5{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pick5 img{height:65px;width:65px;border-radius:14px;object-fit:cover}
+.v5 .orb5{background:radial-gradient(ellipse,#37255e66,transparent 65%),#0c0e1b}
+.orb5 svg{display:block;width:100%}.orb5 text{fill:#fff;font-size:13px;text-anchor:middle}.orb5 g{cursor:pointer}
+.chat5 .primary{width:auto;min-width:68px}.utterance5{justify-content:space-between}
+.v5 .heirs5{max-height:230px;overflow:auto}.v5 .heirs5 label,.check5{padding:10px 0;cursor:pointer;font-size:14px}
+.v5 input[type=checkbox]{flex-shrink:0;width:18px;height:18px}
+.v5 .code5{color:#adffe6;line-height:1.7;user-select:all}
+.v5 .sub,.v5 .primary{margin:0;min-height:42px}
+.v5 .v5title{font-size:15px;font-weight:600}
+@media(max-width:430px){.act5{justify-content:flex-start}.act5 button{font-size:11px;padding:8px 10px}.tools5 button{min-height:122px}}
+

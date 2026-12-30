@@ -1,0 +1,10 @@
+.backupEntry{height:100dvh;overflow:auto;display:grid;justify-items:center;background:radial-gradient(ellipse at 40% 0,#241e46,transparent 58%),#090a14;color:#fafaff;font:600 17px/1.4 system-ui;padding:24px 18px}
+.backupEntry>div{margin:auto;width:min(100%,410px);min-width:0}
+.backupEntry img{vertical-align:middle;margin-right:6px}
+.backupEntry h1{font-size:30px;letter-spacing:-1px;margin:24px 0 16px}
+.backupEntry p,.backupEntry small{font:400 14px/1.55 system-ui;color:#c0c1da}
+.googleAccount{display:grid;gap:8px;min-width:0}.googleAccount .googleSign{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;min-height:48px;border-radius:14px;background:#fff;color:#202124;font:600 15px system-ui}.gLetter{font:800 23px Arial;background:conic-gradient(from -38deg,#4285f4 0 36%,#34a853 36% 57%,#fbbc05 57% 72%,#ea4335 72% 100%);background-clip:text;color:transparent}.googleAccount small{line-height:1.4}.cloud5 form{display:grid;gap:12px;text-align:left;min-width:0}
+.cloud5 form input{width:100%;min-width:0}
+.cloud5 .passedCloud{color:#76f1d6;font-weight:600}
+.backupEntry .cloud5{display:grid;gap:14px;padding:21px;text-align:left;overflow-wrap:anywhere}
+.backupEntry .cloud5 button{width:100%;min-height:44px;height:auto;white-space:normal}

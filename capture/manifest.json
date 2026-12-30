@@ -1,0 +1,10 @@
+{
+ "manifest_version":3,
+ "name":"Digital Brain · Send to inbox",
+ "version":"0.4.0",
+ "description":"Review a chat excerpt and a picture of the visible tab in your unlocked local brain.",
+ "permissions":["activeTab","scripting"],
+ "host_permissions":["http://127.0.0.1/*"],
+ "action":{"default_popup":"capture.html","default_title":"Send chat to Digital Brain"},
+ "content_scripts":[{"matches":["http://127.0.0.1/*"],"js":["receive.js"],"run_at":"document_idle"}]
+}
